@@ -1,0 +1,55 @@
+:root {
+    --font-family: "Almarai";
+    --side-navbar-collapsed-width: 3rem;
+    /* --body-top: 0px; */
+}
+@font-face {
+    font-family: "FS Albert Arabic";
+    font-weight: normal;
+    font-style: normal;
+    src: url("./assets/fonts/fs-albert.ttf") format("truetype");
+}
+@font-face {
+    font-family: "FS Albert Arabic";
+    font-weight: bold;
+    font-style: normal;
+    src: url("./assets/fonts/fs-albert-700.ttf") format("truetype");
+}
+.font-som {
+    font-family: "Somar", sans-serif;
+}
+
+@import url("https://fonts.googleapis.com/css2?family=Borel&family=Lalezar&family=Rakkas&display=swap");
+
+.font-borel {
+    font-family: "Borel", cursive;
+}
+
+/* body {
+    height: 1000vh;
+    direction: ltr;
+} */
+.pisitive-nav-top {
+    top: calc(var(--navbar-height));
+}
+
+.font-lem {
+    font-family: "Lemonada", sans-serif;
+}
+
+@font-face {
+    font-family: "FFShamel";
+    font-weight: normal;
+    font-style: normal;
+    src: local("Arial");
+}
+@font-face {
+    font-family: "FFShamel";
+    font-weight: bold;
+    font-style: normal;
+    src: url("../static/media/FF Shamel Family Sans One Bold.12f779ffceb446706ac4.ttf") format("truetype");
+}
+
+.font-ff {
+    font-family: "FFShamel", sans-serif;
+}
