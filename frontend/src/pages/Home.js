@@ -1,4 +1,4 @@
-import React, { useContext, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 
 import MainSection from "../sections/home/MainSection";
 import { ScrollingProvider } from "../context/ScrollingContext";
@@ -10,8 +10,12 @@ import AuthContext from "../context/AuthContext";
 import auth from "../services/authServices";
 import { useNavigate } from "react-router-dom";
 import CoursesSection from "../sections/home/CoursesSection/CoursesSection";
+import page from "../services/pageServices";
 
 const Home = () => {
+    useEffect(() => {
+        page.setTitle("م. محمد رشاد | منصة البرمجة والذكاء الاصطناعي");
+    }, []);
     // const [isAuth, setIsAuth] = useState(false);
     // const { user } = useContext(AuthContext);
     // if (auth.isAuth()) {

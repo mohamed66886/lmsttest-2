@@ -8,18 +8,12 @@ import logoTextDark from "../assets/logodark.png";
 import logoTextLight from "../assets/logolight.png";
 
 export const navLogoComponent = (darkmode) => (
-    <div className="flex items-center space-x-2 space-x-reverse select-none py-1">
-        <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-yellow-500 to-amber-400 flex-center-both shadow-md text-stone-900 font-w-bold text-xl">
-            ⚡
-        </div>
-        <div className="flex flex-col text-right pr-1">
-            <span className="font-w-bold text-base sm:text-lg clr-text-primary leading-tight">
-                م. محمد رشاد
-            </span>
-            <span className="text-[10px] text-stone-400 dark:text-stone-400 font-sans tracking-wide">
-                البرمجة والذكاء الاصطناعي
-            </span>
-        </div>
+    <div className="flex items-center select-none py-1">
+        <img
+            src={(process.env.PUBLIC_URL || "") + "/headerlogo.png"}
+            alt="م. محمد رشاد"
+            className="h-10 sm:h-12 md:h-14 w-auto object-contain max-h-[52px] transition-all duration-300 hover:opacity-95"
+        />
     </div>
 );
 export const navbarClassName = (isNavbarHidden, isRTL, scrolling) =>
