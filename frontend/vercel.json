@@ -1,6 +1,26 @@
 {
   "rewrites": [
     {
+      "source": "/api/:path*",
+      "destination": "https://potential-giggle-wr97wqw6x44x2r49-8080.app.github.dev/api/:path*"
+    },
+    {
+      "source": "/sanctum/:path*",
+      "destination": "https://potential-giggle-wr97wqw6x44x2r49-8080.app.github.dev/sanctum/:path*"
+    },
+    {
+      "source": "/uploads/:path*",
+      "destination": "https://potential-giggle-wr97wqw6x44x2r49-8080.app.github.dev/uploads/:path*"
+    },
+    {
+      "source": "/insert_auto/:path*",
+      "destination": "https://potential-giggle-wr97wqw6x44x2r49-8080.app.github.dev/insert_auto/:path*"
+    },
+    {
+      "source": "/insert_auto_card/:path*",
+      "destination": "https://potential-giggle-wr97wqw6x44x2r49-8080.app.github.dev/insert_auto_card/:path*"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
