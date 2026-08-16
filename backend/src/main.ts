@@ -30,19 +30,30 @@ async function bootstrap() {
   }
 
   // Enable CORS
-  const corsOrigins = process.env.CORS_ORIGIN
-    ? process.env.CORS_ORIGIN.split(',').map((o) => o.trim())
-    : true;
+  const configuredOrigin = process.env.CORS_ORIGIN;
+  let corsOrigin: any;
+
+  if (configuredOrigin && configuredOrigin !== '*' && configuredOrigin.trim() !== '') {
+    corsOrigin = configuredOrigin.split(',').map((o) => o.trim());
+  } else {
+    // Dynamic origin handler allowing all origins while supporting credentials
+    corsOrigin = (requestOrigin: string | undefined, callback: (err: Error | null, allow?: boolean) => void) => {
+      callback(null, true);
+    };
+  }
 
   app.enableCors({
-    origin: corsOrigins,
+    origin: corsOrigin,
     credentials: true,
-    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS', 'HEAD'],
     allowedHeaders: [
       'Content-Type',
       'Authorization',
       'X-Requested-With',
       'Accept',
+      'Origin',
+      'Access-Control-Request-Method',
+      'Access-Control-Request-Headers',
     ],
   });
 
