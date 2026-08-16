@@ -50,9 +50,10 @@ const Categorie = ({
             const config = auth.getAuthConfig(token);
             const { data } = await http.get(api, config);
 
+            setCourses(Array.isArray(data) ? data : []);
+        } catch (error) {
             setCourses([]);
-            setCourses(data);
-        } catch (error) {}
+        }
         setPlaceholder(
             <div className="font-h2 col-span-1 md:col-span-2 lg:col-span-3 py-20">
                 <span className="flex-center-both space-x-3 space-x-reverse">
@@ -67,7 +68,7 @@ const Categorie = ({
 
     useEffect(() => {
         if (coursesList) {
-            setCourses(coursesList);
+            setCourses(Array.isArray(coursesList) ? coursesList : []);
         } else {
             getCourses();
         }
@@ -109,7 +110,7 @@ const Categorie = ({
                     className={`g-teal-400 smooth clr-text-primary drk:bg-teal-800 bg-opacity-50 dark:bg-opacity-50 grid ${className}`}
                 >
                     <>
-                        {courses.length > 0
+                        {Array.isArray(courses) && courses.length > 0
                             ? courses.map((course) => {
                                   return (
                                       <CourseCard

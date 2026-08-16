@@ -22,7 +22,7 @@ const CoursesSection = ({ title = false, year = 3 }) => {
         const config = auth.getAuthConfig(token);
         try {
             const { data } = await http.get("/api/categories_info", config);
-            setCategories(data);
+            setCategories(Array.isArray(data) ? data : []);
         } catch (error) {
             setCategories([]);
         } finally {
@@ -49,9 +49,9 @@ const CoursesSection = ({ title = false, year = 3 }) => {
                             <LoadingIcon className="text-4xl text-blue-700 mt-20 mb-5" /> <br />
                             <span className="text-xl">جاري تحميل الكورسات</span>
                         </div>
-                    ) : categories.length > 0 ? (
+                    ) : Array.isArray(categories) && categories.length > 0 ? (
                         categories.map((categorie) =>
-                            categorie.courses.length ? (
+                            categorie && Array.isArray(categorie.courses) && categorie.courses.length ? (
                                 <Categorie
                                     key={categorie.id}
                                     api={`/api/categories/${categorie.id}/sellables`}

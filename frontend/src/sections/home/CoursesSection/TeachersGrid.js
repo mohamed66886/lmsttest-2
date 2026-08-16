@@ -21,12 +21,13 @@ const TeachersGrid = ({ department_id = 0, subjectId = 0, isSubject = false }) =
             result = await http.get(`api/departments/${department_id}/teachers`, config);
         }
 
-        const { data } = result;
-
-        setTeachers([]);
-        setTeachers(data);
+        try {
+            const { data } = result;
+            setTeachers(Array.isArray(data) ? data : []);
+        } catch (e) {
+            setTeachers([]);
+        }
         setIsLoading(false);
-        // console.log(data);
     };
     useEffect(() => {
         if (department_id > 0 || subjectId > 0) {
@@ -43,7 +44,7 @@ const TeachersGrid = ({ department_id = 0, subjectId = 0, isSubject = false }) =
                         <span>يتم الآن تحميل المدرسين ...</span>
                     </div>
                 </div>
-            ) : teachers.length < 1 ? (
+            ) : !Array.isArray(teachers) || teachers.length < 1 ? (
                 <div className="flex-center-both">
                     <div className="border-2 rounded-md border-rose-300 dark:border-rose-500 p-10 bg-rose-100 dark:bg-opacity-5 smooth clr-text-primary">
                         سيتم اضافة مدرسين داخل هذه الشبعة قريبًا
@@ -55,7 +56,6 @@ const TeachersGrid = ({ department_id = 0, subjectId = 0, isSubject = false }) =
                 >
                     {teachers.map((teacher) => {
                         return <TeacherCard key={teacher.id} {...teacher} />;
-                        // return <SubjectCard key={teacher.id} {...teacher} />;
                     })}
                 </div>
             )}
